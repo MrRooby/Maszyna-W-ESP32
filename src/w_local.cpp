@@ -21,7 +21,6 @@ const std::unordered_map<std::string, W_Local::CommandFunction> W_Local::signalM
     {"WYS",  &W_Local::wys}
 };
 
-
 const std::unordered_map<std::string, std::vector<std::string>> W_Local::signalConflicts = {
     {"CZYT",  {"PISZ"}},
     {"PISZ",  {"CZYT"}},
@@ -324,11 +323,11 @@ void W_Local::readButtonInputs()
                 else{
                     if(isSignalValid(buttonStr)) {
                         this->nextLineSignals.push_back(buttonStr);
-                    }
-
-                    auto it = this->signal.find(buttonStr);
-                    if(it != this->signal.end()){
-                        it->second = true;
+                        
+                        auto it = this->signal.find(buttonStr);
+                        if(it != this->signal.end()){
+                            it->second = true;
+                        }
                     }
                 }
             }

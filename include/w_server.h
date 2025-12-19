@@ -197,7 +197,7 @@ private:
      * @note Logs all updates to serial console
      * @see processFullWebSocketData()
      */
-    void processPartialWebSocketData(StaticJsonDocument<512> doc);
+    void processRegisterWebSocketData(StaticJsonDocument<512> doc);
 
     /**
      * @brief Process full WebSocket updates for entire machine state
@@ -221,6 +221,8 @@ private:
      * @see processPartialWebSocketData()
      */
     void processFullWebSocketData(StaticJsonDocument<512> doc);
+
+    void processSignalWebSocketData(StaticJsonDocument<512> doc);
 
     /**
      * @brief Send button press event to all connected WebSocket clients

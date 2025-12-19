@@ -17,11 +17,10 @@
 
 /*
 ====================================== TODO ========================================
-- Odświeżanie wyświetlaczy po wykryciu zmiany koloru
-    Wyświetlacze chyba będą zmuszone do pamiętania swojego stanu kurwa mać
-- Korekta działania enkodera
-- korekta działania maszyny lokalne (jak działają wykluczające się sygnały)
 - miganie na czerwono w przypadku niedozwolonych sygnałów
+
+DO STRONY
+- Takt nie działa, przyciski generalnie się nie zapalają, nie wiem co się dzieje
 ====================================================================================
 */
 

@@ -167,7 +167,7 @@ void W_Server::handleWebSocketMessage(void *arg, uint8_t *data, size_t len) {
         String type = doc["type"] | "";
 
         if (type == "reg-update") {
-            this->processPartialWebSocketData(doc);
+            this->processRegisterWebSocketData(doc);
         }
         else if (type == "mem-update") {
             this->processFullWebSocketData(doc);
@@ -179,6 +179,10 @@ void W_Server::handleWebSocketMessage(void *arg, uint8_t *data, size_t len) {
         else if (type == "ping"){
             Serial.println("[W_SERVER]: WebSocket Connection Active");
         }
+        else if (type == "signal-toggle"){
+            Serial.println("[W_SERVER]: Signal toggle received");
+            this->processSignalWebSocketData(doc);   
+        }
         else {
             Serial.printf("[W_SERVER][ERROR]: Invalid message type: {%s}\n", type);
         }
@@ -186,160 +190,35 @@ void W_Server::handleWebSocketMessage(void *arg, uint8_t *data, size_t len) {
 }
 
 
-void W_Server::processPartialWebSocketData(StaticJsonDocument<512> doc) {
+void W_Server::processRegisterWebSocketData(StaticJsonDocument<512> doc) {
     String field = doc["field"] | "";
 
-    // Determine if value is int - display values or bool - signal lines
-    bool isBool = doc["value"].is<bool>();
-    bool boolValue = false;
-    int intValue = 0;
-    if (isBool) {
-        boolValue = doc["value"].as<bool>();
-        intValue = boolValue ? 1 : 0;
-    } else {
-        intValue = doc["value"].as<int>();
-        boolValue = (intValue != 0);
-    }
-
-
-    //////////////////////////////////////// Display values ////////////////////////////////////////
+    int value = doc["value"] | 0;
+    
     if (field == "acc" && this->dispMan->acc){
         Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: acc = %d\n", intValue);
-        this->dispMan->acc->displayValue(intValue);
+        Serial.printf("Partial update: acc = %d\n", value);
+        this->dispMan->acc->displayValue(value);
     }
     else if (field == "a" && this->dispMan->a){
         Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: a = %d\n", intValue);
-        this->dispMan->a->displayValue(intValue);
+        Serial.printf("Partial update: a = %d\n", value);
+        this->dispMan->a->displayValue(value);
     }
     else if (field == "s" && this->dispMan->s){
         Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: s = %d\n", intValue);
-        this->dispMan->s->displayValue(intValue);
+        Serial.printf("Partial update: s = %d\n", value);
+        this->dispMan->s->displayValue(value);
     }
     else if (field == "c" && this->dispMan->c){
         Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: c = %d\n", intValue);
-        this->dispMan->c->displayValue(intValue);
+        Serial.printf("Partial update: c = %d\n", value);
+        this->dispMan->c->displayValue(value);
     }
     else if (field == "i" && this->dispMan->i){
         Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: i = %d\n", intValue);
-        this->dispMan->i->displayValue(intValue);
-    }
-
-    ////////////////////////////////////////// PaO values //////////////////////////////////////////
-    else if (field == "addrs" && doc["addrs"].is<JsonArray>() && doc["args"].is<JsonArray>() && doc["vals"].is<JsonArray>() && this->dispMan->pao) {
-        JsonArray addrsArray = doc["addrs"].as<JsonArray>();
-        JsonArray argsArray = doc["args"].as<JsonArray>();
-        JsonArray valsArray = doc["vals"].as<JsonArray>();
-        for (size_t i = 0; i < 4; i++) {
-            int addr = addrsArray[i];
-            int arg = argsArray[i];
-            int val = valsArray[i];
-            Serial.print("[W_SERVER]: ");
-            Serial.printf("Partial update: pao[%d] addr: %d, arg: %d, val: %d\n", (int)i, addr, arg, val);
-            this->dispMan->pao[i]->displayLine(addr, val, arg);
-        }
-    }
-
-    //////////////////////////////////////// Signal values /////////////////////////////////////////
-    else if (field == "il" && this->dispMan->il){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: il = %d\n", boolValue);
-        this->dispMan->il->turnOnLine(boolValue);
-    }
-    else if (field == "wel" && this->dispMan->wel){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wel = %d\n", boolValue);
-        this->dispMan->wel->turnOnLine(boolValue);
-    }
-    else if (field == "wyl" && this->dispMan->wyl){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wyl = %d\n", boolValue);
-        this->dispMan->wyl->turnOnLine(boolValue);
-    }
-    else if (field == "wyad" && this->dispMan->wyad1 && this->dispMan->wyad2){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wyad = %d\n", boolValue);
-        this->dispMan->wyad1->turnOnLine(boolValue);
-        this->dispMan->wyad2->turnOnLine(boolValue);
-    }
-    else if (field == "wei" && this->dispMan->wei){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wei = %d\n", boolValue);
-        this->dispMan->wei->turnOnLine(boolValue);
-    }
-    else if (field == "weak" && this->dispMan->weak){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: weak = %d\n", boolValue);
-        this->dispMan->weak->turnOnLine(boolValue);
-    }
-    else if (field == "dod" && this->dispMan->dod){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: dod = %d\n", boolValue);
-        this->dispMan->dod->turnOnLine(boolValue);
-    }
-    else if (field == "ode" && this->dispMan->ode){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: ode = %d\n", boolValue);
-        this->dispMan->ode->turnOnLine(boolValue);
-    }
-    else if (field == "przep" && this->dispMan->przep){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: przep = %d\n", boolValue);
-        this->dispMan->przep->turnOnLine(boolValue);
-    }
-    else if (field == "weja" && this->dispMan->weja){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: weja = %d\n", boolValue);
-        this->dispMan->weja->turnOnLine(boolValue);
-    }
-    else if (field == "wyak" && this->dispMan->wyak){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wyak = %d\n", boolValue);
-        this->dispMan->wyak->turnOnLine(boolValue);
-    }
-    else if (field == "wea" && this->dispMan->wea){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wea = %d\n", boolValue);
-        this->dispMan->wea->turnOnLine(boolValue);
-    }
-    else if (field == "czyt" && this->dispMan->czyt){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: czyt = %d\n", boolValue);
-        this->dispMan->czyt->turnOnLine(boolValue);
-    }
-    else if (field == "pisz" && this->dispMan->pisz){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: pisz = %d\n", boolValue);
-        this->dispMan->pisz->turnOnLine(boolValue);
-    }
-    else if (field == "wes" && this->dispMan->wes){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wes = %d\n", boolValue);
-        this->dispMan->wes->turnOnLine(boolValue);
-    }
-    else if (field == "wys" && this->dispMan->wys){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: wys = %d\n", boolValue);
-        this->dispMan->wys->turnOnLine(boolValue);
-    }
-    else if (field == "busA" && this->dispMan->busA){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: busA= %d\n", boolValue);
-        this->dispMan->busA->turnOnLine(boolValue);
-    }
-    else if (field == "busS" && this->dispMan->busS){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: busS= %d\n", boolValue);
-        this->dispMan->busS->turnOnLine(boolValue);
-    }
-    else if (field == "stop" && this->dispMan->stop){
-        Serial.print("[W_SERVER]: ");
-        Serial.printf("Partial update: stop= %d\n", boolValue);
-        this->dispMan->stop->turnOnLine(boolValue);
+        Serial.printf("Partial update: i = %d\n", value);
+        this->dispMan->i->displayValue(value);
     }
 }
 
@@ -395,6 +274,36 @@ void W_Server::processFullWebSocketData(StaticJsonDocument<512> doc)
     }
 }
 
+void W_Server::processSignalWebSocketData(StaticJsonDocument<512> doc)
+{
+    String signal = doc["signal"] | "";
+    bool state = doc["state"] | false;
+
+    // Serial.printf("[W_LOCAL][DEBUG] signal:{%s}  state:{%s}\n", signal, state);
+
+    if(signal == "IL" && this->dispMan->il) this->dispMan->il->turnOnLine(state);
+    else if(signal == "WEL" && this->dispMan->wel) this->dispMan->wel->turnOnLine(state);
+    else if(signal == "WYL" && this->dispMan->wyl) this->dispMan->wyl->turnOnLine(state);
+    else if(signal == "WYAD" && this->dispMan->wyad1 && this->dispMan->wyad2) {
+        this->dispMan->wyad1->turnOnLine(state);
+        this->dispMan->wyad2->turnOnLine(state);
+    }
+    else if(signal == "WEI" && this->dispMan->wei) this->dispMan->wei->turnOnLine(state);
+    else if(signal == "WEAK" && this->dispMan->weak) this->dispMan->weak->turnOnLine(state);
+    else if(signal == "DOD" && this->dispMan->dod) this->dispMan->dod->turnOnLine(state);
+    else if(signal == "ODE" && this->dispMan->ode) this->dispMan->ode->turnOnLine(state);
+    else if(signal == "PRZEP" && this->dispMan->przep) this->dispMan->przep->turnOnLine(state);
+    else if(signal == "WEJA" && this->dispMan->weja) this->dispMan->weja->turnOnLine(state);
+    else if(signal == "WYAK" && this->dispMan->wyak) this->dispMan->wyak->turnOnLine(state);
+    else if(signal == "WEA" && this->dispMan->wea) this->dispMan->wea->turnOnLine(state);
+    else if(signal == "CZYT" && this->dispMan->czyt) this->dispMan->czyt->turnOnLine(state);
+    else if(signal == "PISZ" && this->dispMan->pisz) this->dispMan->pisz->turnOnLine(state);
+    else if(signal == "WES" && this->dispMan->wes) this->dispMan->wes->turnOnLine(state);
+    else if(signal == "WYS" && this->dispMan->wys) this->dispMan->wys->turnOnLine(state);
+    else if(signal == "busA" && this->dispMan->busA) this->dispMan->busA->turnOnLine(state);
+    else if(signal == "busS" && this->dispMan->busS) this->dispMan->busS->turnOnLine(state);
+    else if(signal == "STOP" && this->dispMan->stop) this->dispMan->stop->turnOnLine(state);
+}
 
 void W_Server::sendDataToClient(char *buttonNum){
     StaticJsonDocument<256> doc;
