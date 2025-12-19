@@ -158,8 +158,8 @@ EncoderState HumanInterface::getEncoderState()
         // Aktualizujemy nasz lokalny licznik do aktualnego stanu
         this->encLastCounter = currentCounter;
         
-        if (diff > 0) return EncoderState::UP;
-        else          return EncoderState::DOWN;
+        if (diff > 0) return EncoderState::DOWN;
+        else          return EncoderState::UP;
     }
 
     return EncoderState::IDLE;

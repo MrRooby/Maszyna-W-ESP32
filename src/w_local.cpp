@@ -191,6 +191,17 @@ void W_Local::takt()
             signal.second = false;
         }
 
+        uint8_t regA = binaryTo_uint8_t(A);
+        if(regA < 31 - 3)
+            PaORangeLow = regA;
+        else{
+            uint8_t rangeLow = 31 - (31 - regA);
+            while (rangeLow > 31-3){
+                rangeLow--;
+            }
+            PaORangeLow = rangeLow;
+        } 
+
         this->nextLineSignals.clear();
     }
 }
@@ -334,7 +345,7 @@ void W_Local::insertMode(std::bitset<N> &selectedRegister)
     uint8_t regVal = binaryTo_uint8_t(selectedRegister);
     uint8_t maxVal = pow(2, N);
 
-    if(enc == DOWN){
+    if(enc == UP){
         if(regVal < maxVal) {
             regVal++;
         }
@@ -342,7 +353,7 @@ void W_Local::insertMode(std::bitset<N> &selectedRegister)
             regVal = 0;
         }
     }
-    else if(enc == UP){
+    else if(enc == DOWN){
         if(regVal >= 0) {
             regVal--;
         }
