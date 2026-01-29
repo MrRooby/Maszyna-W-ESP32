@@ -79,5 +79,7 @@ class SignalLine : public LedElement {
          * @note The change is applied immediately to the LED strip.
          * @see setColor()
          */
-        void turnOnLine(bool choice);
+        void turnOnLine(bool choice, RgbColor color = RgbColor(0, 0, 0));
+
+        void blinkLineTwice();
 };

@@ -92,7 +92,7 @@ void DisplayManager::initStripR() {
     this->s      = new ThreeDigitDisplay(this->stripR, 282,    this->displayColor);
     this->wes    = new SignalLine(       this->stripR, 303, 9, this->signalLineColor);
     this->wys    = new SignalLine(       this->stripR, 312, 9, this->signalLineColor);
-    this->busS   = new BusLine(          this->stripR, 321, /*TODO liczba ledów magistrali*/78, this->busColor);
+    this->busS   = new BusLine(          this->stripR, 321, 78, this->busColor);
 }
 
 void DisplayManager::initStripL() {
@@ -111,7 +111,7 @@ void DisplayManager::initStripL() {
     this->wyl    = new SignalLine(       this->stripL, 104, 3, this->signalLineColor);
     this->il     = new SignalLine(       this->stripL, 107, 3, this->signalLineColor);
     this->c      = new ThreeDigitDisplay(this->stripL, 110,    this->displayColor);
-    this->busA   = new BusLine(          this->stripL, 131, /*TODO liczba ledów magistrali*/78, this->busColor);
+    this->busA   = new BusLine(          this->stripL, 131, 78, this->busColor);
 }
 
 RgbColor DisplayManager::hexToRgbColor(std::string colorHEX)

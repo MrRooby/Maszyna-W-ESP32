@@ -1,7 +1,5 @@
 #include "w_local.h"
 
-
-
 const std::unordered_map<std::string, W_Local::CommandFunction> W_Local::signalMap = {
     {"IL",   &W_Local::il},
     {"WEL",  &W_Local::wel},
@@ -328,6 +326,11 @@ void W_Local::readButtonInputs()
                         if(it != this->signal.end()){
                             it->second = true;
                         }
+                    }
+                    else{
+                        // Todo selection of display
+                        // this->dispMan->SIGNAL_LINE_SELECTED->blinkLineTwice();
+                        // TODO blink line red if pressed
                     }
                 }
             }

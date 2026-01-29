@@ -141,10 +141,12 @@ void W_Server::onEvent(AsyncWebSocket *server, AsyncWebSocketClient *client, Aws
             break;
 
         case WS_EVT_PONG:
-            // TODO: Websocket event case "PONG"
+            Serial.print("[W_SERVER]: ");
+            Serial.printf("WebSocket client #%u sent PONG\n", client->id());
 
         case WS_EVT_ERROR:
-            // TODO: Websocket event case "ERROR"
+            Serial.print("[W_SERVER][ERROR]: ");
+            Serial.printf("WebSocket client #%u ERROR\n", client->id());
             break;
     }
 }
@@ -281,28 +283,28 @@ void W_Server::processSignalWebSocketData(StaticJsonDocument<512> doc)
 
     // Serial.printf("[W_LOCAL][DEBUG] signal:{%s}  state:{%s}\n", signal, state);
 
-    if(signal == "IL" && this->dispMan->il) this->dispMan->il->turnOnLine(state);
-    else if(signal == "WEL" && this->dispMan->wel) this->dispMan->wel->turnOnLine(state);
-    else if(signal == "WYL" && this->dispMan->wyl) this->dispMan->wyl->turnOnLine(state);
-    else if(signal == "WYAD" && this->dispMan->wyad1 && this->dispMan->wyad2) {
+    if     (signal == "IL"    && this->dispMan->il)    this->dispMan->il->turnOnLine(state);
+    else if(signal == "WEL"   && this->dispMan->wel)   this->dispMan->wel->turnOnLine(state);
+    else if(signal == "WYL"   && this->dispMan->wyl)   this->dispMan->wyl->turnOnLine(state);
+    else if(signal == "WEI"   && this->dispMan->wei)   this->dispMan->wei->turnOnLine(state);
+    else if(signal == "WEAK"  && this->dispMan->weak)  this->dispMan->weak->turnOnLine(state);
+    else if(signal == "DOD"   && this->dispMan->dod)   this->dispMan->dod->turnOnLine(state);
+    else if(signal == "ODE"   && this->dispMan->ode)   this->dispMan->ode->turnOnLine(state);
+    else if(signal == "PRZEP" && this->dispMan->przep) this->dispMan->przep->turnOnLine(state);
+    else if(signal == "WEJA"  && this->dispMan->weja)  this->dispMan->weja->turnOnLine(state);
+    else if(signal == "WYAK"  && this->dispMan->wyak)  this->dispMan->wyak->turnOnLine(state);
+    else if(signal == "WEA"   && this->dispMan->wea)   this->dispMan->wea->turnOnLine(state);
+    else if(signal == "CZYT"  && this->dispMan->czyt)  this->dispMan->czyt->turnOnLine(state);
+    else if(signal == "PISZ"  && this->dispMan->pisz)  this->dispMan->pisz->turnOnLine(state);
+    else if(signal == "WES"   && this->dispMan->wes)   this->dispMan->wes->turnOnLine(state);
+    else if(signal == "WYS"   && this->dispMan->wys)   this->dispMan->wys->turnOnLine(state);
+    else if(signal == "busA"  && this->dispMan->busA)  this->dispMan->busA->turnOnLine(state);
+    else if(signal == "busS"  && this->dispMan->busS)  this->dispMan->busS->turnOnLine(state);
+    else if(signal == "STOP"  && this->dispMan->stop)  this->dispMan->stop->turnOnLine(state);
+    else if(signal == "WYAD"  && this->dispMan->wyad1 && this->dispMan->wyad2) {
         this->dispMan->wyad1->turnOnLine(state);
         this->dispMan->wyad2->turnOnLine(state);
     }
-    else if(signal == "WEI" && this->dispMan->wei) this->dispMan->wei->turnOnLine(state);
-    else if(signal == "WEAK" && this->dispMan->weak) this->dispMan->weak->turnOnLine(state);
-    else if(signal == "DOD" && this->dispMan->dod) this->dispMan->dod->turnOnLine(state);
-    else if(signal == "ODE" && this->dispMan->ode) this->dispMan->ode->turnOnLine(state);
-    else if(signal == "PRZEP" && this->dispMan->przep) this->dispMan->przep->turnOnLine(state);
-    else if(signal == "WEJA" && this->dispMan->weja) this->dispMan->weja->turnOnLine(state);
-    else if(signal == "WYAK" && this->dispMan->wyak) this->dispMan->wyak->turnOnLine(state);
-    else if(signal == "WEA" && this->dispMan->wea) this->dispMan->wea->turnOnLine(state);
-    else if(signal == "CZYT" && this->dispMan->czyt) this->dispMan->czyt->turnOnLine(state);
-    else if(signal == "PISZ" && this->dispMan->pisz) this->dispMan->pisz->turnOnLine(state);
-    else if(signal == "WES" && this->dispMan->wes) this->dispMan->wes->turnOnLine(state);
-    else if(signal == "WYS" && this->dispMan->wys) this->dispMan->wys->turnOnLine(state);
-    else if(signal == "busA" && this->dispMan->busA) this->dispMan->busA->turnOnLine(state);
-    else if(signal == "busS" && this->dispMan->busS) this->dispMan->busS->turnOnLine(state);
-    else if(signal == "STOP" && this->dispMan->stop) this->dispMan->stop->turnOnLine(state);
 }
 
 void W_Server::sendDataToClient(char *buttonNum){

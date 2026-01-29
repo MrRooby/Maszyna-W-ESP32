@@ -48,20 +48,6 @@ private:
     
     _8Bit PaO[32];
 
-    /// Program-Address-Operand memory (64 entries)
-    /// Each entry contains a pair of (address, operand) values
-    /// Stores the instruction set for the machine
-    // std::pair<uint16_t, uint16_t> PaO[64] = {
-    //     {1, 1},   {2, 2},   {4, 4},   {8, 8},   {17, 17}, {34, 34}, {36, 36}, {56, 56},
-    //     {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},
-    //     {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},
-    //     {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},
-    //     {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},
-    //     {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},
-    //     {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},
-    //     {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0},   {0, 0}
-    // };
-
     /// Signal state map (on/off state for each signal line)
     /// Contains all 16 control signals used by the machine
     std::unordered_map<std::string, bool> signal = {
@@ -82,12 +68,6 @@ private:
         {"WES",   false}, 
         {"WYS",   false}    
     };
-
-    /// Data bus values (A and S buses)
-    // std::unordered_map<std::string, uint16_t> bus = {
-    //     {"A", 0},           ///< Address bus value
-    //     {"S", 0}            ///< Stack bus value
-    // };
 
     std::unordered_map<std::string, bool> busLED = {
         {"A", false},
